@@ -1,9 +1,9 @@
 import React from 'react';
 
 const freelancePoints = [
-  'Design, build and deliver web and mobile apps for small businesses, from requirements to deployment',
-  'TexPort: a textile management mobile app with staff attendance, salary modules and a subscription-based admin panel',
-  'Inventory management system: role-based sign-in with billing, reporting and product management for a small warehouse',
+  'JDMatcher: a SaaS with a Chrome extension that checks a job post against a candidate\u2019s resume, gives an apply-or-skip verdict and autofills the application',
+  'Job scraper and dashboard: daily scrapers that collect openings from Workday, Greenhouse, Ashby and Lever boards, with a private dashboard and Telegram delivery',
+  'Kyuniverse Studio: automation that scripts, voices, renders and publishes short videos to YouTube and Instagram on a schedule',
 ];
 
 const internPoints = [
@@ -21,13 +21,13 @@ const Experience = () => (
       <div className="chapter__text">
         <p className="kicker">Experience</p>
         <h2>Freelance developer</h2>
-        <p className="meta">Self-employed, 2026 to present</p>
+        <p className="meta">Self-employed, Apr 2026 to present</p>
         <ul className="points">
           {freelancePoints.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
-        <p className="stack">React Native, Laravel, PHP, MySQL</p>
+        <p className="stack">Next.js, TypeScript, Python, PostgreSQL</p>
 
         <div className="role">
           <h3>Frontend intern at Spontaneous Enterprise</h3>
