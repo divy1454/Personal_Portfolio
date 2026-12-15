@@ -1,6 +1,12 @@
 import React from 'react';
 
-const points = [
+const freelancePoints = [
+  'Design, build and deliver web and mobile apps for small businesses, from requirements to deployment',
+  'TexPort: a textile management mobile app with staff attendance, salary modules and a subscription-based admin panel',
+  'Inventory management system: role-based sign-in with billing, reporting and product management for a small warehouse',
+];
+
+const internPoints = [
   'Developed and maintained a scalable CRM platform for managing leads, tasks and administrative workflows',
   'Implemented the full lead lifecycle: creation, assignment, status tracking and conversion',
   'Designed modular, reusable React components to keep the codebase maintainable',
@@ -14,14 +20,25 @@ const Experience = () => (
       <div className="slot" aria-hidden="true" />
       <div className="chapter__text">
         <p className="kicker">Experience</p>
-        <h2>Frontend intern at Spontaneous Enterprise</h2>
-        <p className="meta">React developer, Dec 2025 to Apr 2026</p>
+        <h2>Freelance developer</h2>
+        <p className="meta">Self-employed, 2026 to present</p>
         <ul className="points">
-          {points.map((point) => (
+          {freelancePoints.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
-        <p className="stack">React, REST APIs, JavaScript, CSS</p>
+        <p className="stack">React Native, Laravel, PHP, MySQL</p>
+
+        <div className="role">
+          <h3>Frontend intern at Spontaneous Enterprise</h3>
+          <p className="meta">React developer, Dec 2025 to Apr 2026</p>
+          <ul className="points">
+            {internPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <p className="stack">React, REST APIs, JavaScript, CSS</p>
+        </div>
       </div>
     </div>
   </section>
