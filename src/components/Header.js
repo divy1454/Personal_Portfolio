@@ -7,13 +7,13 @@ const Header = ({ onRequestCv }) => (
         Divy Patel
       </a>
       <nav aria-label="Sections">
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a className="wide" href="#experience">
           Experience
         </a>
         <a href="#contact">Contact</a>
         <a className="cv" href="#contact-form" onClick={onRequestCv}>
-          Request CV
+          Ask for CV
         </a>
       </nav>
     </div>

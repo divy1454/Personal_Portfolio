@@ -6,8 +6,8 @@ const roles = [
     title: 'Freelance developer',
     where: 'Self-employed',
     points: [
-      'Built JDMatcher, a daily job scraper and Kyuniverse Studio',
-      'Run their scheduled jobs and bots on Linux cloud servers',
+      'Built JDMatcher, the job scraper and Kyuniverse Studio',
+      'Set up the Linux servers that run the scheduled jobs and bots',
     ],
   },
   {
@@ -15,10 +15,10 @@ const roles = [
     title: 'Frontend intern, React',
     where: 'Spontaneous Enterprise',
     points: [
-      'Developed an enterprise CRM for leads, tasks and admin workflows, now in live production',
-      'Implemented the full lead lifecycle: creation, assignment, status tracking and conversion',
-      'Integrated secure REST APIs with authentication and role-based access',
-      'Built dashboards with search, filtering, pagination and structured data tables',
+      'Worked on a CRM for leads, tasks and admin work, which is live now',
+      'Built the lead screens, from adding a lead to converting it',
+      'Connected them to REST APIs, with login and role-based access',
+      'Made dashboards with tables, search, filters and pagination',
     ],
   },
   {

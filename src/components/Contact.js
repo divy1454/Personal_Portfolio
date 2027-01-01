@@ -13,18 +13,18 @@ const EMPTY = { from_name: '', from_email: '', message: '', company: '' };
 
 // For a request, the subject line goes on top of the message so it is easy to spot in the inbox.
 const TOPICS = {
-  hello: { option: 'A role or a project', label: 'Message' },
-  cv: { option: 'Request my CV', label: 'Who are you, and what is it for?', subject: 'CV request' },
+  hello: { option: 'A job or a project', label: 'Message' },
+  cv: { option: 'I’d like your CV', label: 'Who are you, and what’s it for?', subject: 'CV request' },
   details: {
-    option: 'Request my email or phone number',
-    label: 'Who are you, and what is it for?',
+    option: 'I’d like your email or phone number',
+    label: 'Who are you, and what’s it for?',
     subject: 'Contact details request',
   },
 };
 
 const notes = {
-  sent: 'Sent. I’ll reply by email within a day.',
-  error: 'That didn’t send. Please message me on LinkedIn instead.',
+  sent: 'Got it, thanks. I’ll reply by email within a day.',
+  error: 'It didn’t send. Please message me on LinkedIn.',
 };
 
 const Contact = ({ topic, onTopic }) => {
@@ -78,8 +78,8 @@ const Contact = ({ topic, onTopic }) => {
       <h2>Contact</h2>
       <div>
         <p className="lead">
-          Have a role or a project in mind? Send a note and I’ll reply within a day. I share my CV, email and phone
-          number on request.
+          Got a job or a project for me? Write to me here and I’ll reply within a day. You can also ask for my CV, email
+          or phone number.
         </p>
         <p className="actions">
           <a className="link" href="https://github.com/divy1454" target="_blank" rel="noopener noreferrer">
@@ -92,7 +92,7 @@ const Contact = ({ topic, onTopic }) => {
 
           <form className="form" id="contact-form" onSubmit={submit}>
             <div className="field">
-              <label htmlFor="contact-topic">What is this about?</label>
+              <label htmlFor="contact-topic">What’s it about?</label>
               <select id="contact-topic" value={topic} onChange={(event) => onTopic(event.target.value)}>
                 {Object.entries(TOPICS).map(([key, { option }]) => (
                   <option value={key} key={key}>
@@ -102,7 +102,7 @@ const Contact = ({ topic, onTopic }) => {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="contact-name">Name</label>
+              <label htmlFor="contact-name">Your name</label>
               <input
                 id="contact-name"
                 name="from_name"
@@ -115,7 +115,7 @@ const Contact = ({ topic, onTopic }) => {
               />
             </div>
             <div className="field">
-              <label htmlFor="contact-email">Email</label>
+              <label htmlFor="contact-email">Your email</label>
               <input
                 id="contact-email"
                 name="from_email"
@@ -153,7 +153,7 @@ const Contact = ({ topic, onTopic }) => {
             </div>
             <div className="form__foot">
               <button className="btn" type="submit" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status === 'sending' ? 'Sending…' : 'Send'}
               </button>
               <p className={`form__note${status === 'error' ? ' form__note--error' : ''}`} role="status" aria-live="polite">
                 {notes[status] || ''}

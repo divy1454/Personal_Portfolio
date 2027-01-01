@@ -183,9 +183,9 @@ export const Boxes = () => (
 
 // The hero: a lead moving through the CRM's four stages.
 export const LeadBoard = () => (
-  <div className="board" role="img" aria-label="A lead moving from created to assigned, in progress and converted">
+  <div className="board" role="img" aria-label="A sales lead moving from new to converted">
     {[
-      ['Created', 3],
+      ['New', 3],
       ['Assigned', 2],
       ['In progress', 2],
       ['Converted', 1],

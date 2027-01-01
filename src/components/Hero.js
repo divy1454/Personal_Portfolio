@@ -3,21 +3,20 @@ import { LeadBoard } from './Drawings';
 
 const Hero = () => (
   <section className="wrap hero" id="top">
-    <h1>I build the apps businesses run on.</h1>
+    <h1>I’m Divy. I build web apps.</h1>
     <div className="hero__side">
       <p className="lead">
-        Frontend developer working in React and React Native. I build business software, and the latest is an enterprise
-        CRM in live production.
+        Frontend developer from Mehsana, Gujarat. I work mostly in React, and in React Native for mobile apps.
       </p>
       <div className="actions">
         <a className="btn" href="#work">
-          See my work
+          See projects
         </a>
         <a className="link" href="#contact">
-          Get in touch
+          Contact me
         </a>
       </div>
-      <p className="meta">Based in Mehsana, Gujarat. Open to full-time frontend roles.</p>
+      <p className="meta">Open to full-time frontend jobs.</p>
     </div>
     <LeadBoard />
   </section>
