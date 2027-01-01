@@ -3,7 +3,8 @@ import emailjs from '@emailjs/browser';
 
 // The form is the only public way to reach me: the CV, email address and phone number are shared on request.
 // Keep them out of this repository, because everything here ends up in the public build.
-// The EmailJS template uses {{from_name}}, {{from_email}} and {{message}}; {{reply_to}} is there for the Reply-To field.
+// The EmailJS template uses {{topic}}, {{from_name}}, {{from_email}}, {{note}} and {{sent_at}}; {{reply_to}} is there for
+// the Reply-To field. {{message}} is the note with the topic on top, for a template that doesn't show {{topic}}.
 const EMAILJS = {
   serviceId: 'service_3vuxmek',
   templateId: 'template_3g8768r',
@@ -11,9 +12,9 @@ const EMAILJS = {
 };
 const EMPTY = { from_name: '', from_email: '', message: '', company: '' };
 
-// For a request, the subject line goes on top of the message so it is easy to spot in the inbox.
+// The subject tells me in the inbox what kind of message it is.
 const TOPICS = {
-  hello: { option: 'A job or a project', label: 'Message' },
+  hello: { option: 'A job or a project', label: 'Message', subject: 'New message' },
   cv: { option: 'I’d like your CV', label: 'Who are you, and what’s it for?', subject: 'CV request' },
   details: {
     option: 'I’d like your email or phone number',
@@ -21,6 +22,9 @@ const TOPICS = {
     subject: 'Contact details request',
   },
 };
+
+const sentAt = () =>
+  `${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })} IST`;
 
 const notes = {
   sent: 'Got it, thanks. I’ll reply by email within a day.',
@@ -51,7 +55,7 @@ const Contact = ({ topic, onTopic }) => {
 
     setStatus('sending');
     const fromEmail = form.from_email.trim();
-    const message = form.message.trim();
+    const note = form.message.trim();
     try {
       await emailjs.send(
         EMAILJS.serviceId,
@@ -60,7 +64,10 @@ const Contact = ({ topic, onTopic }) => {
           from_name: form.from_name.trim(),
           from_email: fromEmail,
           reply_to: fromEmail,
-          message: subject ? `${subject}\n\n${message}` : message,
+          topic: subject,
+          note,
+          message: topic === 'hello' ? note : `${subject}\n\n${note}`,
+          sent_at: sentAt(),
         },
         { publicKey: EMAILJS.publicKey }
       );
