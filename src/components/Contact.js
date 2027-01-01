@@ -74,40 +74,21 @@ const Contact = ({ topic, onTopic }) => {
   };
 
   return (
-    <section className="chapter" id="contact" data-chapter="contact" data-side="left">
-      <div className="wrap chapter__grid">
-        <div className="slot" aria-hidden="true" />
-        <div className="chapter__text">
-          <p className="kicker">Contact</p>
-          <h2>Let’s build something</h2>
-          <p>Have a role or a project in mind? Send a note with the form and I’ll reply within a day. I share my CV, email and phone number on request.</p>
-
-          <dl className="rows">
-            <div>
-              <dt>On request</dt>
-              <dd>
-                <a className="link" href="#contact-form" onClick={() => onTopic('cv')}>
-                  CV, email or phone number
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>GitHub</dt>
-              <dd>
-                <a className="link" href="https://github.com/divy1454" target="_blank" rel="noopener noreferrer">
-                  github.com/divy1454
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>LinkedIn</dt>
-              <dd>
-                <a className="link" href="https://www.linkedin.com/in/divy-patel14" target="_blank" rel="noopener noreferrer">
-                  linkedin.com/in/divy-patel14
-                </a>
-              </dd>
-            </div>
-          </dl>
+    <section className="wrap section split" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p className="lead">
+          Have a role or a project in mind? Send a note and I’ll reply within a day. I share my CV, email and phone
+          number on request.
+        </p>
+        <p className="actions">
+          <a className="link" href="https://github.com/divy1454" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="link" href="https://www.linkedin.com/in/divy-patel14" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </p>
 
           <form className="form" id="contact-form" onSubmit={submit}>
             <div className="field">
@@ -179,7 +160,6 @@ const Contact = ({ topic, onTopic }) => {
               </p>
             </div>
           </form>
-        </div>
       </div>
     </section>
   );

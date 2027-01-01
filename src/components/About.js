@@ -1,36 +1,29 @@
 import React from 'react';
 
-const facts = [
-  { label: 'Frontend', value: 'React and modern JavaScript' },
-  { label: 'Backend', value: 'Node.js and Laravel' },
-  { label: 'Education', value: 'M.Sc. CA & IT, Ganpat University' },
-  { label: 'Location', value: 'Mehsana, Gujarat' },
+const skills = [
+  { label: 'Frontend', value: 'React, Next.js, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Bootstrap' },
+  { label: 'Mobile', value: 'React Native' },
+  { label: 'Backend', value: 'Node.js, Express.js, Fastify, PHP, Laravel, Python, REST APIs' },
+  { label: 'Database', value: 'MySQL, PostgreSQL, MongoDB' },
+  { label: 'Tools', value: 'Git, GitHub Actions, Postman, Oracle Cloud' },
 ];
 
 const About = () => (
-  <section className="chapter" id="about" data-chapter="about" data-side="right">
-    <div className="wrap chapter__grid">
-      <div className="slot" aria-hidden="true" />
-      <div className="chapter__text">
-        <p className="kicker">About</p>
-        <h2>Business software, built in React</h2>
-        <p>
-          I’m a frontend developer working in React. I build the software a business runs on day to day: lead
-          pipelines, dashboards with search, filters and pagination, and role-based access on top of REST APIs.
-        </p>
-        <p>
-          Most of that work went into an enterprise CRM that is in live production. Outside it, I’ve built a React
-          Native app for textile businesses, a PHP inventory system, and JDMatcher, a SaaS for US IT staffing agencies.
-        </p>
-        <dl className="facts">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+  <section className="wrap section split" id="about">
+    <h2>About</h2>
+    <div>
+      <p className="lead">
+        I build the software a business runs on day to day: lead pipelines, dashboards with search and filters, and
+        role-based access on top of REST APIs. Frontend first, with enough backend to ship a whole product on my own.
+      </p>
+      <dl className="rows">
+        {skills.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 );

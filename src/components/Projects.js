@@ -1,79 +1,84 @@
 import React from 'react';
 import { LuArrowUpRight } from 'react-icons/lu';
+import { Boxes, Faces, Feeds, Phones, Reel, Verdict } from './Drawings';
 
-// Each project is its own chapter, so the clay stage shows a different object for each one.
 const projects = [
   {
-    id: 'work',
-    chapter: 'crm',
-    side: 'left',
-    title: 'Enterprise CRM system',
-    meta: 'In live production at Spontaneous Enterprise',
-    text: 'A CRM for managing leads, tasks and administrative workflows. I built the lead lifecycle end to end, wired secure REST APIs with role-based access, and made the dashboards the team works from every day.',
-    stack: 'React, REST APIs, JavaScript, CSS',
-    note: 'Private, under NDA',
-  },
-  {
     id: 'jdmatcher',
-    chapter: 'jd',
-    side: 'right',
     title: 'JDMatcher',
     meta: 'SaaS and Chrome extension',
-    text: 'A SaaS for US IT staffing agencies. Its Chrome extension checks a job post against a bench candidate’s resume, returns an apply-or-skip verdict and can autofill the application. Next.js portals cover recruiters, agency admins and billing.',
-    stack: 'Next.js, TypeScript, Fastify, PostgreSQL, Chrome MV3',
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/divy1454/JDMatcher' }],
+    text: 'Checks a job post against a candidate’s resume, gives an apply-or-skip verdict and autofills the application. Web portals cover recruiters, agency admins and billing.',
+    stack: 'Next.js, TypeScript, Fastify, PostgreSQL',
+    href: 'https://github.com/divy1454/JDMatcher',
+    Drawing: Verdict,
+  },
+  {
+    id: 'job-scraper',
+    title: 'Job scraper',
+    meta: 'Daily automation and dashboard',
+    text: 'Collects new openings every day from Workday, Greenhouse, Ashby and Lever boards, then delivers them to a private dashboard and Telegram.',
+    stack: 'Python, GitHub Actions, Oracle Cloud',
+    Drawing: Feeds,
+  },
+  {
+    id: 'kyuniverse-studio',
+    title: 'Kyuniverse Studio',
+    meta: 'Video automation',
+    text: 'Scripts, voices, renders and publishes short videos to YouTube and Instagram on a schedule, controlled from Telegram.',
+    stack: 'Remotion, React, Oracle Cloud, Telegram Bot API',
+    Drawing: Reel,
+  },
+  {
+    id: 'sk-art-studio',
+    title: 'SK Art Studio',
+    meta: 'Event photo platform, in development',
+    text: 'Wedding guests take a selfie and see only the photos they are in. Families pick the album, and the studio runs it all from one admin panel.',
+    stack: 'Next.js, TypeScript, FastAPI, PostgreSQL, OpenCV',
+    Drawing: Faces,
   },
   {
     id: 'texport',
-    chapter: 'texport',
-    side: 'left',
-    title: 'TexPort App',
+    title: 'TexPort',
     meta: 'Mobile app and admin panel',
-    text: 'A textile management app with staff attendance and salary modules. Secure sign-in, subscription-based admin management and real-time sync through Laravel APIs.',
+    text: 'Textile management with staff attendance and salary modules, secure sign-in and subscription-based admin access.',
     stack: 'React Native, Laravel API, MySQL',
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/divy1454/TexPortApp' }],
+    href: 'https://github.com/divy1454/TexPortApp',
+    Drawing: Phones,
   },
   {
     id: 'inventory',
-    chapter: 'inventory',
-    side: 'right',
-    title: 'Inventory management system',
+    title: 'Inventory management',
     meta: 'Web application',
-    text: 'An inventory app with role-based sign-in and modules for billing, reporting and product management, built for a small warehouse to keep its stock straight.',
+    text: 'Role-based sign-in with billing, reporting and product modules, built for a small warehouse to keep its stock straight.',
     stack: 'PHP, MySQL, Bootstrap',
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/divy1454/InventoryManagement' }],
+    href: 'https://github.com/divy1454/InventoryManagement',
+    Drawing: Boxes,
   },
 ];
 
 const Projects = () => (
-  <>
-    {projects.map((project, index) => (
-      <section className="chapter" id={project.id} key={project.id} data-chapter={project.chapter} data-side={project.side}>
-        <div className="wrap chapter__grid">
-          <div className="slot" aria-hidden="true" />
-          <div className="chapter__text">
-            <p className="kicker">
-              Selected work, {index + 1} of {projects.length}
-            </p>
-            <h2>{project.title}</h2>
-            <p className="meta">{project.meta}</p>
-            <p>{project.text}</p>
-            <p className="stack">{project.stack}</p>
-            <div className="more">
-              {project.note && <span className="private">{project.note}</span>}
-              {project.links &&
-                project.links.map((link) => (
-                  <a className="link" href={link.href} target="_blank" rel="noopener noreferrer" key={link.href}>
-                    {link.label}
-                    <LuArrowUpRight className="icon" strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    ))}
-  </>
+  <section className="wrap section" id="work">
+    <h2>Work</h2>
+    <ul className="projects">
+      {projects.map(({ id, title, meta, text, stack, href, Drawing }) => (
+        <li key={id}>
+          <Drawing />
+          <h3>{title}</h3>
+          <p className="meta">{meta}</p>
+          <p>{text}</p>
+          <p className="meta">{stack}</p>
+          {href ? (
+            <a className="link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title} source on GitHub`}>
+              Source on GitHub
+              <LuArrowUpRight className="icon" strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          ) : (
+            <p className="meta">Private code</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
 );
 
 export default Projects;
