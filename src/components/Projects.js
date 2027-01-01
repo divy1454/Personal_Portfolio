@@ -31,10 +31,7 @@ const projects = [
     meta: 'Mobile app and admin panel',
     text: 'A textile management app with staff attendance and salary modules. Secure sign-in, subscription-based admin management and real-time sync through Laravel APIs.',
     stack: 'React Native, Laravel API, MySQL',
-    links: [
-      { label: 'Source', href: 'https://github.com/divy1454/TexPortApp' },
-      { label: 'Live demo', href: 'https://textile.texportapp.in/' },
-    ],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/divy1454/TexPortApp' }],
   },
   {
     id: 'inventory',

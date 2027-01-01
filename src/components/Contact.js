@@ -1,25 +1,36 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 
-// EmailJS delivers this form to divy9954@gmail.com.
+// The form is the only public way to reach me: the CV, email address and phone number are shared on request.
+// Keep them out of this repository, because everything here ends up in the public build.
 // The EmailJS template uses {{from_name}}, {{from_email}} and {{message}}; {{reply_to}} is there for the Reply-To field.
 const EMAILJS = {
   serviceId: 'service_3vuxmek',
   templateId: 'template_3g8768r',
   publicKey: 'Fopi7hNCDbHgcMsvE',
 };
-const EMAIL = 'divy9954@gmail.com';
 const EMPTY = { from_name: '', from_email: '', message: '', company: '' };
+
+// For a request, the subject line goes on top of the message so it is easy to spot in the inbox.
+const TOPICS = {
+  hello: { option: 'A role or a project', label: 'Message' },
+  cv: { option: 'Request my CV', label: 'Who are you, and what is it for?', subject: 'CV request' },
+  details: {
+    option: 'Request my email or phone number',
+    label: 'Who are you, and what is it for?',
+    subject: 'Contact details request',
+  },
+};
 
 const notes = {
   sent: 'Sent. I’ll reply by email within a day.',
-  error: `That didn’t send. Please email me at ${EMAIL} instead.`,
+  error: 'That didn’t send. Please message me on LinkedIn instead.',
 };
 
-const Contact = () => {
+const Contact = ({ topic, onTopic }) => {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [copyLabel, setCopyLabel] = useState('Copy');
+  const { label, subject } = TOPICS[topic];
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -40,6 +51,7 @@ const Contact = () => {
 
     setStatus('sending');
     const fromEmail = form.from_email.trim();
+    const message = form.message.trim();
     try {
       await emailjs.send(
         EMAILJS.serviceId,
@@ -48,7 +60,7 @@ const Contact = () => {
           from_name: form.from_name.trim(),
           from_email: fromEmail,
           reply_to: fromEmail,
-          message: form.message.trim(),
+          message: subject ? `${subject}\n\n${message}` : message,
         },
         { publicKey: EMAILJS.publicKey }
       );
@@ -61,16 +73,6 @@ const Contact = () => {
     }
   };
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopyLabel('Copied');
-    } catch {
-      setCopyLabel('Press Ctrl+C to copy');
-    }
-    window.setTimeout(() => setCopyLabel('Copy'), 1600);
-  };
-
   return (
     <section className="chapter" id="contact" data-chapter="contact" data-side="left">
       <div className="wrap chapter__grid">
@@ -78,25 +80,14 @@ const Contact = () => {
         <div className="chapter__text">
           <p className="kicker">Contact</p>
           <h2>Let’s build something</h2>
-          <p>Have a role or a project in mind? Email me directly, or send a note with the form and I’ll reply within a day.</p>
+          <p>Have a role or a project in mind? Send a note with the form and I’ll reply within a day. I share my CV, email and phone number on request.</p>
 
           <dl className="rows">
             <div>
-              <dt>Email</dt>
+              <dt>On request</dt>
               <dd>
-                <a className="link" href={`mailto:${EMAIL}`}>
-                  {EMAIL}
-                </a>
-                <button className="copy" type="button" onClick={copyEmail} aria-label={`Copy ${EMAIL}`}>
-                  {copyLabel}
-                </button>
-              </dd>
-            </div>
-            <div>
-              <dt>Phone</dt>
-              <dd>
-                <a className="link" href="tel:+918999911999">
-                  +91 89999 11999
+                <a className="link" href="#contact-form" onClick={() => onTopic('cv')}>
+                  CV, email or phone number
                 </a>
               </dd>
             </div>
@@ -119,6 +110,16 @@ const Contact = () => {
           </dl>
 
           <form className="form" id="contact-form" onSubmit={submit}>
+            <div className="field">
+              <label htmlFor="contact-topic">What is this about?</label>
+              <select id="contact-topic" value={topic} onChange={(event) => onTopic(event.target.value)}>
+                {Object.entries(TOPICS).map(([key, { option }]) => (
+                  <option value={key} key={key}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="field">
               <label htmlFor="contact-name">Name</label>
               <input
@@ -146,7 +147,7 @@ const Contact = () => {
               />
             </div>
             <div className="field">
-              <label htmlFor="contact-message">Message</label>
+              <label htmlFor="contact-message">{label}</label>
               <textarea
                 id="contact-message"
                 name="message"
